@@ -1,0 +1,13 @@
+--- a/engine/client/demo_view.h
++++ b/engine/client/demo_view.h
+@@ -29,6 +29,9 @@
+  v.view_time=SG_DemoF32(p+64);v.frame_time=SG_DemoF32(p+60);
+  if(!isfinite(v.view_time)||fabsf(v.view_time)>1e9||!isfinite(v.frame_time)||v.frame_time<0||v.frame_time>1)return -1;
+  v.ground=(int32_t)SG_DemoU32(p+80);v.water=(int32_t)SG_DemoU32(p+84);v.health=(int32_t)SG_DemoU32(p+140);
+- if(v.ground<0||v.ground>1||v.water<0||v.water>3||v.health< -100000||v.health>100000)return -1;
++ if(v.ground<0||v.ground>1||v.water<0||v.water>3)return -1;
++ /* CS camera code uses health to distinguish alive from dead. */
++ if(v.health>100000)v.health=100000;
++ if(v.health< -100000)v.health= -100000;
+  *out=v;return 1;
+ }
