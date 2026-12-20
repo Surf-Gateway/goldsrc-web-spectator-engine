@@ -63,7 +63,8 @@
         "0061-world-only-model-precache.patch": "05f13bf8a2ae5405537efa47d5b05fe45bf4afe235baf2676116fc2e7e615fbd",
         "0062-cutoff-static-entities.patch": "ec7988fb0faef2dfcd712608f345b8448d84ca8237b0ef719d671e7f5b5fe7e8",
         "0063-held-animated-light-styles.patch": "602195c4c2a985d26da1101e6621a4d2615eee46b4a44b66d5cf2d0fc0615d7f",
-        "0064-bound-recorded-camera-health.patch": "ce459d3f5e5e8c61042104e5ad485fb59cc9675edd658a5836da4cb17871376a"
+        "0064-bound-recorded-camera-health.patch": "ce459d3f5e5e8c61042104e5ad485fb59cc9675edd658a5836da4cb17871376a",
+        "0065-approximate-live-map-pair.patch": "435cebbf9c4568195d7ce7de440aff949455c2e54812c6cd21da57b2c1b7eca3"
       },
       "generatedRuntime": {
         "schemaVersion": 1,
@@ -95,12 +96,12 @@
     {
       "path": "xash3d-fwgs/build/engine/xash.js",
       "bytes": 534559,
-      "sha256": "75f5b7e272c018a72142d79ac99aaac53d3be5659df261cc2960b422faf07bb9"
+      "sha256": "3533e86a7514e23878c685b5a8842a5e9f528b08bccc8d8537085d9cb448c246"
     },
     {
       "path": "xash3d-fwgs/build/engine/xash.wasm",
-      "bytes": 4159577,
-      "sha256": "d54f97174eaa438b07b9a373726716e1643fbf66adcf62399d9447ea856f31eb"
+      "bytes": 4159821,
+      "sha256": "36f486d57c5ed569f6134cda0d97bdf350c6962374045691fad1df3a872a8ef6"
     },
     {
       "path": "xash3d-fwgs/build/filesystem/filesystem_stdio.wasm",
@@ -120,7 +121,7 @@
     {
       "path": "cs16-client/build/cl_dll/client_emscripten_javascript.wasm",
       "bytes": 381050,
-      "sha256": "1cc7d1205da120dd7e7a2ae9a0e062353ea2d318bb94ffb979d2f79df0f96d22"
+      "sha256": "4aa41b3a48ef99694fb27ce3a98bd748bf75e2c8bce9028791dc19cfb54ccb65"
     },
     {
       "path": "cs16-client/build/3rdparty/mainui_cpp/menu_emscripten_javascript.wasm",
@@ -139,8 +140,8 @@
       },
       "factorySha256": "40429ad1ceea01b5d767e10251b821ccbc571af9ecf59f37fb55f8f48c123e6e",
       "indexFactorySha256": "6c37e2c5ddf4aec145bc25775eb6b7c8c8e0166321d46d101da16dbfdbb73087",
-      "runtimeBeforeSha256": "67ee1bdc6d5b7d8e166c868a85dc266203b9fed9bd4be80b0ae59fbc2cf4da39",
-      "runtimeAfterSha256": "75f5b7e272c018a72142d79ac99aaac53d3be5659df261cc2960b422faf07bb9",
+      "runtimeBeforeSha256": "9a23a03f26b77c648644dc3e4d4a23098c950ccfa7897a99087947dfed306299",
+      "runtimeAfterSha256": "3533e86a7514e23878c685b5a8842a5e9f528b08bccc8d8537085d9cb448c246",
       "scope": "Private temporary attribute/index prefix uploads and exact unsigned maximum scanning; bounded CPU shadows; optional per-frame temporary buffer rings; independent explicit Module opt-ins."
     }
   }

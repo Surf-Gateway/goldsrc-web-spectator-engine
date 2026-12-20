@@ -1,0 +1,43 @@
+--- a/engine/client/cl_parse.c
++++ b/engine/client/cl_parse.c
+@@ -974,8 +974,17 @@
+ 	Q_snprintf( mapfile, sizeof( mapfile ), "maps/%s.bsp", clgame.mapname );
+ 	if( CRC32_MapFile( &cl.worldmapCRC, mapfile, cl.maxclients > 1 ))
+ 	{
+-		// validate map checksum
+-		if( cl.worldmapCRC != cl.checksum && !unverifiedDemoMap )
++		// An SGTV live revision can explicitly name the source and staged BSP CRCs.
++		qboolean approximateMap = false;
++#ifdef __EMSCRIPTEN__
++		if( proto == PROTO_GOLDSRC && CL_WebStreamActive() && cl.worldmapCRC != cl.checksum )
++		{
++			char configured[32], actual[32];
++			Q_snprintf( actual, sizeof( actual ), "%08x%08x", (unsigned int)cl.checksum, (unsigned int)cl.worldmapCRC );
++			approximateMap = Sys_GetParmFromCmdLine( "-sg-live-map-pair", configured ) && !Q_strcmp( configured, actual );
++		}
++#endif
++		if( cl.worldmapCRC != cl.checksum && !unverifiedDemoMap && !approximateMap )
+ 		{
+    CL_WebDemoFailure();
+ 			Con_Printf( S_ERROR "Your map [%s] differs from the server's.\n", clgame.mapname );
+--- a/engine/client/cl_main.c
++++ b/engine/client/cl_main.c
+@@ -3186,7 +3186,17 @@
+ 
+ 		if( pRes->type == t_model && pRes->szFileName[0] == '*' )
+ 		{
+-			cl.models[pRes->nIndex] = Mod_ForName( pRes->szFileName, false, false );
++			qboolean available = true;
++#ifdef __EMSCRIPTEN__
++			if( CL_WebStreamActive() && cl.worldmapCRC != cl.checksum )
++			{
++				// Absent inline models otherwise become empty brush-model handles.
++				const int number = Q_atoi( pRes->szFileName + 1 );
++				const model_t *world = cl.models[WORLD_INDEX];
++				available = world && number > 0 && number < world->numsubmodels;
++			}
++#endif
++			cl.models[pRes->nIndex] = available ? Mod_ForName( pRes->szFileName, false, false ) : NULL;
+ 			cl.nummodels = Q_max( cl.nummodels, pRes->nIndex + 1 );
+ 			SetBits( pRes->ucFlags, RES_PRECACHED );
+ 
