@@ -1,0 +1,80 @@
+--- a/engine/client/cl_main.c
++++ b/engine/client/cl_main.c
+@@ -3680,6 +3680,15 @@
+ 	CL_InitLocal();
+ 
++#ifdef __EMSCRIPTEN__
++	EM_ASM({ if(Module["onSGStartupStage"]) Module["onSGStartupStage"]($0); }, 0 );
++#endif
+ 	VID_Init();	// init video
++#ifdef __EMSCRIPTEN__
++	EM_ASM({ if(Module["onSGStartupStage"]) Module["onSGStartupStage"]($0); }, 2 );
++#endif
+ 	S_Init();	// init sound
++#ifdef __EMSCRIPTEN__
++	EM_ASM({ if(Module["onSGStartupStage"]) Module["onSGStartupStage"]($0); }, 3 );
++#endif
+ 	Voice_Init( VOICE_DEFAULT_CODEC, 3, true ); // init voice (do not open the device)
+ 
+@@ -3691,7 +3700,13 @@
+ 	COM_GetCommonLibraryPath( LIBRARY_CLIENT, libpath, sizeof( libpath ));
+ 
++#ifdef __EMSCRIPTEN__
++	EM_ASM({ if(Module["onSGStartupStage"]) Module["onSGStartupStage"]($0); }, 4 );
++#endif
+ 	if( !CL_LoadProgs( libpath ))
+ 		Host_Error( "can't initialize %s: %s\n", libpath, COM_GetLibraryError( ));
+ 
++#ifdef __EMSCRIPTEN__
++	EM_ASM({ if(Module["onSGStartupStage"]) Module["onSGStartupStage"]($0); }, 8 );
++#endif
+ 	ID_Init();
+ 
+--- a/engine/client/ref_common.c
++++ b/engine/client/ref_common.c
+@@ -1,3 +1,6 @@
+ #include "common.h"
++#ifdef __EMSCRIPTEN__
++#include <emscripten.h>
++#endif
+ #include "client.h"
+ #include "library.h"
+@@ -789,4 +792,7 @@
+ 	}
+ 
++#ifdef __EMSCRIPTEN__
++	EM_ASM({ if(Module["onSGStartupStage"]) Module["onSGStartupStage"]($0); }, 1 );
++#endif
+ 	SCR_Init();
+ 
+--- a/engine/client/cl_game.c
++++ b/engine/client/cl_game.c
+@@ -21,4 +21,7 @@
+ 
+ #include "common.h"
++#ifdef __EMSCRIPTEN__
++#include <emscripten.h>
++#endif
+ #include "client.h"
+ #include "const.h"
+@@ -3985,6 +3988,12 @@
+ 		GI->internal_vgui_support = true; // we failed to load vgui_support, but let's probe client.dll for support anyway
+ 
++#ifdef __EMSCRIPTEN__
++	EM_ASM({ if(Module["onSGStartupStage"]) Module["onSGStartupStage"]($0); }, 5 );
++#endif
+ 	clgame.hInstance = COM_LoadLibrary( name, false, false );
+ 
++#ifdef __EMSCRIPTEN__
++	EM_ASM({ if(Module["onSGStartupStage"]) Module["onSGStartupStage"]($0); }, 6 );
++#endif
+ 	if( !clgame.hInstance )
+ 		return false;
+@@ -4053,4 +4062,7 @@
+ 	}
+ 
++#ifdef __EMSCRIPTEN__
++	EM_ASM({ if(Module["onSGStartupStage"]) Module["onSGStartupStage"]($0); }, 7 );
++#endif
+ 	if( !clgame.dllFuncs.pfnInitialize( &gEngfuncs, CLDLL_INTERFACE_VERSION ))
+ 	{

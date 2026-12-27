@@ -64,7 +64,9 @@
         "0062-cutoff-static-entities.patch": "ec7988fb0faef2dfcd712608f345b8448d84ca8237b0ef719d671e7f5b5fe7e8",
         "0063-held-animated-light-styles.patch": "602195c4c2a985d26da1101e6621a4d2615eee46b4a44b66d5cf2d0fc0615d7f",
         "0064-bound-recorded-camera-health.patch": "ce459d3f5e5e8c61042104e5ad485fb59cc9675edd658a5836da4cb17871376a",
-        "0065-approximate-live-map-pair.patch": "435cebbf9c4568195d7ce7de440aff949455c2e54812c6cd21da57b2c1b7eca3"
+        "0065-approximate-live-map-pair.patch": "435cebbf9c4568195d7ce7de440aff949455c2e54812c6cd21da57b2c1b7eca3",
+        "0066-native-startup-stages.patch": "119acaf963adb615761873ee2f9b4ca453cab192f7e9f67faf0052603f116986",
+        "0067-screen-directory-scans.patch": "aa6963f7b9e15194f3f891b05207abe0880415a2a41cc05911d7f35448396373"
       },
       "generatedRuntime": {
         "schemaVersion": 1,
@@ -95,18 +97,18 @@
   "artifacts": [
     {
       "path": "xash3d-fwgs/build/engine/xash.js",
-      "bytes": 534559,
-      "sha256": "3533e86a7514e23878c685b5a8842a5e9f528b08bccc8d8537085d9cb448c246"
+      "bytes": 535225,
+      "sha256": "97a2f37da14aa7e756d4a03c0dd7a27c118f77f8b2b9b18662fe3be8026cc250"
     },
     {
       "path": "xash3d-fwgs/build/engine/xash.wasm",
-      "bytes": 4159821,
-      "sha256": "36f486d57c5ed569f6134cda0d97bdf350c6962374045691fad1df3a872a8ef6"
+      "bytes": 4160775,
+      "sha256": "7a1c9590f67b811bb1fc961c893dbedc06d39335768e2df68183b492215a6c78"
     },
     {
       "path": "xash3d-fwgs/build/filesystem/filesystem_stdio.wasm",
-      "bytes": 67740,
-      "sha256": "05565ce6d7026d1dbc0af291a84d7188f02272af7fbddf6bd9e8ae81840d6437"
+      "bytes": 68388,
+      "sha256": "2a4703ceef416d754c6e00b51185d6485460979e95a7d3702004d1ce2ebc57fd"
     },
     {
       "path": "xash3d-fwgs/build/ref/gl/libref_gles3compat.wasm",
@@ -121,7 +123,7 @@
     {
       "path": "cs16-client/build/cl_dll/client_emscripten_javascript.wasm",
       "bytes": 381050,
-      "sha256": "4aa41b3a48ef99694fb27ce3a98bd748bf75e2c8bce9028791dc19cfb54ccb65"
+      "sha256": "c1d24e512602e476d5a565f68ec03c9e2d376286add2bdaac931de9ac6be4b53"
     },
     {
       "path": "cs16-client/build/3rdparty/mainui_cpp/menu_emscripten_javascript.wasm",
@@ -140,8 +142,8 @@
       },
       "factorySha256": "40429ad1ceea01b5d767e10251b821ccbc571af9ecf59f37fb55f8f48c123e6e",
       "indexFactorySha256": "6c37e2c5ddf4aec145bc25775eb6b7c8c8e0166321d46d101da16dbfdbb73087",
-      "runtimeBeforeSha256": "9a23a03f26b77c648644dc3e4d4a23098c950ccfa7897a99087947dfed306299",
-      "runtimeAfterSha256": "3533e86a7514e23878c685b5a8842a5e9f528b08bccc8d8537085d9cb448c246",
+      "runtimeBeforeSha256": "bbc16822461ec9c7b93290b47579a8b5343074558ffdd156a3346e348bbd521d",
+      "runtimeAfterSha256": "97a2f37da14aa7e756d4a03c0dd7a27c118f77f8b2b9b18662fe3be8026cc250",
       "scope": "Private temporary attribute/index prefix uploads and exact unsigned maximum scanning; bounded CPU shadows; optional per-frame temporary buffer rings; independent explicit Module opt-ins."
     }
   }
