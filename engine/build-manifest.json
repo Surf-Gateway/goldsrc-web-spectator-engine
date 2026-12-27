@@ -66,7 +66,8 @@
         "0064-bound-recorded-camera-health.patch": "ce459d3f5e5e8c61042104e5ad485fb59cc9675edd658a5836da4cb17871376a",
         "0065-approximate-live-map-pair.patch": "435cebbf9c4568195d7ce7de440aff949455c2e54812c6cd21da57b2c1b7eca3",
         "0066-native-startup-stages.patch": "119acaf963adb615761873ee2f9b4ca453cab192f7e9f67faf0052603f116986",
-        "0067-screen-directory-scans.patch": "aa6963f7b9e15194f3f891b05207abe0880415a2a41cc05911d7f35448396373"
+        "0067-screen-directory-scans.patch": "aa6963f7b9e15194f3f891b05207abe0880415a2a41cc05911d7f35448396373",
+        "0068-live-directory-scans.patch": "cbfdaf59c4aa93643c1116149d3e90395a515d01e2b5cf4876c7e9d0526b4243"
       },
       "generatedRuntime": {
         "schemaVersion": 1,
@@ -107,8 +108,8 @@
     },
     {
       "path": "xash3d-fwgs/build/filesystem/filesystem_stdio.wasm",
-      "bytes": 68388,
-      "sha256": "2a4703ceef416d754c6e00b51185d6485460979e95a7d3702004d1ce2ebc57fd"
+      "bytes": 68477,
+      "sha256": "953b450420bf20aa8daa334b7914fd29a77919101ef044a529ce917c7c1a126d"
     },
     {
       "path": "xash3d-fwgs/build/ref/gl/libref_gles3compat.wasm",

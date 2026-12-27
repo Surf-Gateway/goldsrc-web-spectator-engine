@@ -1,0 +1,80 @@
+--- a/filesystem/dir.c
++++ b/filesystem/dir.c
+@@ -36,7 +36,7 @@
+ #ifdef __EMSCRIPTEN__
+ #include <emscripten.h>
+-// Enabled for one synchronous SCR_Init only. JS turns this off before
+-// any MEMFS namespace mutation. Older viewers leave the flag at zero.
+-static unsigned char sg_screen_stable;
++// One synchronous window per tag. A packet must never reuse an
++// index verified during screen setup. JS closes before MEMFS mutations.
++static unsigned char sg_scan_window;
+ #endif
+ 
+@@ -60,5 +60,5 @@
+ 	struct dir_s *entries; // sorted
+ #ifdef __EMSCRIPTEN__
+-	qboolean sg_screen_scanned;
++	unsigned char sg_scanned_in;
+ #endif
+ } dir_t;
+@@ -131,5 +131,5 @@
+ 		entry->entries = NULL;
+ #ifdef __EMSCRIPTEN__
+-		entry->sg_screen_scanned = false;
++		entry->sg_scanned_in = 0;
+ #endif
+ 	}
+@@ -248,6 +248,6 @@
+ #ifdef __EMSCRIPTEN__
+ 	int saved_errno = errno, scan_errno;
+-	dir->sg_screen_scanned = false;
+-	if( sg_screen_stable ) errno = 0;
++	dir->sg_scanned_in = 0;
++	if( sg_scan_window ) errno = 0;
+ #endif
+ 
+@@ -256,5 +256,5 @@
+ #ifdef __EMSCRIPTEN__
+ 	scan_errno = errno;
+-	if( sg_screen_stable && !scan_errno ) errno = saved_errno;
++	if( sg_scan_window && !scan_errno ) errno = saved_errno;
+ #endif
+ 
+@@ -297,5 +297,5 @@
+ 	// Only reuse a complete index. A replacement can keep the same
+ 	// entry count and the original refresh may defer merging it.
+-	if( sg_screen_stable && ret < 0 && dir->numentries == list.numstrings &&
++	if( sg_scan_window && ret < 0 && dir->numentries == list.numstrings &&
+ 		( !scan_errno || ( !list.numstrings && scan_errno == ENOENT )))
+ 	{
+@@ -304,5 +304,5 @@
+ 			if( FS_FindDirEntry( dir, list.strings[i] ) < 0 )
+ 				break;
+-		dir->sg_screen_scanned = ( i == list.numstrings );
++		dir->sg_scanned_in = ( i == list.numstrings ) ? sg_scan_window : 0;
+ 	}
+ #endif
+@@ -374,5 +374,5 @@
+ 			// so copy everything that's left and exit without an error
+ #ifdef __EMSCRIPTEN__
+-			if( sg_screen_stable && !createpath && dir->sg_screen_scanned )
++			if( sg_scan_window && !createpath && dir->sg_scanned_in == sg_scan_window )
+ 				return false;
+ #endif
+@@ -540,11 +540,12 @@
+ 	search->dir = Mem_Malloc( fs_mempool, sizeof( dir_t ));
+ #ifdef __EMSCRIPTEN__
+-	search->dir->sg_screen_scanned = false;
++	search->dir->sg_scanned_in = 0;
+ 	EM_ASM({
+ 		if( !Module["sgScreenScan"] ){
+ 			const flag = $0;
+ 			Module["sgScreenScan"] = function(enabled){ HEAPU8[flag] = enabled ? 1 : 0; };
+-		}
+-	}, &sg_screen_stable );
++			Module["sgLiveScan"] = function(enabled){ HEAPU8[flag] = enabled ? 2 : 0; };
++		}
++	}, &sg_scan_window );
+ #endif
+ 	Q_strncpy( search->dir->name, search->filename, sizeof( search->dir->name ));
